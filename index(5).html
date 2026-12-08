@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071735">
+<title>¡Allá Tú, Ciberseguridad! | MF0486_3</title>
+<style>
+:root{--navy:#071735;--blue:#0878dc;--cyan:#38d9ff;--gold:#ffbf35;--white:#f7fbff;--muted:#b9c9e5;--red:#ff6677;--green:#55df9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#174b91 0,#091c42 45%,#050d20 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:26px 16px 18px;border-bottom:1px solid #2b5b98;background:linear-gradient(180deg,#0b2a5caa,#07173555)}
+h1{margin:0;font-size:clamp(2rem,6vw,4.2rem);line-height:1.02;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 4px 0 #7a4700,0 0 25px #20bfff}
+h1 span{color:var(--gold)}.subtitle{font-weight:700;color:#e5f2ff;margin:12px 0 5px;font-size:clamp(1rem,2.5vw,1.35rem)}
+.credit{color:#ffd36b;font-size:.95rem;font-weight:700}
+main{width:min(1180px,94vw);margin:24px auto 50px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pill{border:1px solid #3676b9;border-radius:999px;padding:8px 13px;background:#0b2852;color:#d9ecff;font-size:.9rem}
+button{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;transition:.15s; font-size:.95rem}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+.primary{background:linear-gradient(135deg,#ffe28a,#ffad20);color:#271700;box-shadow:0 4px 0 #a85b00}
+.secondary{background:#124d8b;color:white;border:1px solid #4b9de5}.danger{background:#762c45;color:white;border:1px solid #ff8394}.small{padding:7px 10px;font-size:.82rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:18px}
+.panel{background:linear-gradient(145deg,#102b55ee,#091a38ee);border:1px solid #2c5e99;border-radius:20px;padding:18px;box-shadow:0 12px 35px #0005}
+.panel h2{margin:0 0 14px;color:#ffcf61;font-size:1.25rem}
+.briefcases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.case{min-height:82px;background:linear-gradient(145deg,#e5edf8,#859ab7 50%,#dce7f5);color:#071735;border:3px solid #f9d477;border-radius:13px;box-shadow:0 5px 0 #526783,0 8px 15px #0005;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:8px}
+.case b{font-size:1.55rem}.case small{font-size:.68rem;font-weight:900;letter-spacing:.08em}
+.case.selected{outline:3px solid var(--cyan);outline-offset:2px}.case.opened{background:#27364c;color:#aab8ca;border-color:#53637a;box-shadow:none;cursor:not-allowed;opacity:.62}.case.mine{border-color:var(--gold);background:linear-gradient(145deg,#fff1bc,#e3a72d);color:#3a2500}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.8rem}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#06142c;border:1px solid #234a78;border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:1.5rem;color:#fff}
+.side-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.status{margin-top:14px;color:#d4e8ff;line-height:1.5;font-size:.93rem}
+.progress{height:9px;background:#071329;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#23bfff,#ffd05b);transition:.3s}
+.overlay{position:fixed;inset:0;background:#020916d9;display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow:auto}.overlay.show{display:flex}
+.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#153b70,#081832);border:1px solid #59a9ed;border-radius:22px;padding:22px;box-shadow:0 20px 70px #000b}
+.modal h2{margin:0 0 8px;color:#ffd36b}.tag{display:inline-block;border-radius:999px;background:#0b609d;padding:5px 10px;font-size:.75rem;font-weight:800;margin-bottom:10px}
+.question{font-size:1.18rem;line-height:1.45;margin:12px 0 16px}.answers{display:grid;gap:9px}.answer{background:#0b2850;color:#f4f9ff;text-align:left;border:1px solid #3b78b3;padding:13px;border-radius:12px}.answer.correct{background:#14583f;border-color:#55df9b}.answer.wrong{background:#702c3c;border-color:#ff7184}.feedback{padding:12px;border-radius:12px;background:#06152d;margin-top:12px;line-height:1.45}.hidden{display:none!important}
+.offer{text-align:center;padding:12px}.offer-value{font-size:clamp(2.5rem,9vw,4rem);font-weight:950;color:#ffd36b;margin:8px}.offer p{color:#d5e7ff;line-height:1.5}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #528bc1;background:#06152d;color:white;margin:6px 0 12px}
+footer{text-align:center;color:#91a9cb;font-size:.82rem;padding:0 15px 25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.briefcases{grid-template-columns:repeat(4,minmax(0,1fr))}.case{min-height:70px}.toolbar{align-items:flex-start}}
+@media(max-width:420px){.briefcases{grid-template-columns:repeat(3,minmax(0,1fr))}.case b{font-size:1.3rem}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>¡Allá Tú, <span>Ciberseguridad!</span></h1>
+  <div class="subtitle">MF0486_3 · Seguridad en equipos informáticos</div>
+  <div class="credit">Creación docente FPE: Elián Blanco</div>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="pill">🎓 Juego didáctico · Formación Profesional para el Empleo</div>
+    <div><button class="secondary small" id="rulesBtn">Cómo jugar</button> <button class="danger small" id="resetBtn">Reiniciar partida</button></div>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2>💼 Elige tu caja y descubre las demás</h2>
+      <div id="briefcases" class="briefcases" aria-label="Veinte cajas numeradas"></div>
+      <div class="legend"><span>Tu caja personal</span><span style="color:#aab8ca">Caja abierta</span></div>
+      <p class="status" id="gameStatus">Elige una caja personal para comenzar. Después, responde las preguntas para abrir las demás.</p>
+      <div class="progress"><div id="progressBar"></div></div>
+    </section>
+    <aside class="panel">
+      <h2>📊 Marcador de la partida</h2>
+      <div class="stats">
+        <div class="stat"><small>Ronda</small><strong id="round">0 / 6</strong></div>
+        <div class="stat"><small>Cajas abiertas</small><strong id="opened">0 / 19</strong></div>
+        <div class="stat"><small>Bonificación</small><strong id="score">0</strong></div>
+        <div class="stat"><small>Oferta de la Banca</small><strong id="bank">—</strong></div>
+      </div>
+      <div class="side-actions">
+        <button class="primary" id="nextBtn" disabled>Siguiente ronda</button>
+        <button class="secondary" id="offerBtn" disabled>Consultar a la Banca</button>
+      </div>
+      <p class="status" id="sideStatus">La Banca hará una oferta al final de cada ronda.</p>
+    </aside>
+  </div>
+</main>
+<footer>Adaptación didáctica original inspirada en la mecánica de cajas y ofertas de un concurso televisivo. No es un producto oficial del juego comercial.</footer>
+
+<div class="overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const values=[0,10,20,30,40,50,75,100,125,150,200,250,300,400,500,600,700,800,900,1000];
+const questions=[
+["Usuarios y permisos","Una persona de administración necesita consultar facturas, pero no modificar la configuración del sistema. ¿Qué permisos asignarías?",["Administrador","Usuario estándar con permisos específicos","Invitado con acceso total"],1,"Aplicar el principio de mínimo privilegio: cada usuario recibe solo los permisos necesarios para su trabajo."],
+["Contraseñas","¿Cuál ofrece mayor resistencia frente a ataques de adivinación?",["12345678","Empresa2026","Una frase de contraseña larga, única y difícil de predecir"],2,"Una contraseña o frase larga, única y no reutilizada reduce el riesgo; un gestor y la autenticación multifactor añaden protección."],
+["Control de acceso","Un equipo permite intentos ilimitados de inicio de sesión. ¿Qué medida aplicarías?",["Permitir todos los intentos","Configurar límites, demoras y alertas ante intentos fallidos","Eliminar las contraseñas"],1,"Los controles de intentos fallidos dificultan ataques de fuerza bruta. Deben configurarse sin facilitar denegaciones de servicio."],
+["Cortafuegos","¿Qué función realiza un firewall?",["Filtra conexiones entrantes y salientes según reglas","Aumenta la memoria RAM","Recupera archivos eliminados"],0,"Un cortafuegos controla el tráfico de red conforme a reglas de seguridad."],
+["Malware","Un trabajador abre un adjunto sospechoso y el equipo empieza a comportarse de forma extraña. ¿Qué sospechas?",["Un problema de pantalla","Una posible infección por malware","Una actualización correcta"],1,"El comportamiento puede indicar malware; hay que aplicar el procedimiento de respuesta y análisis."],
+["Ransomware","Los documentos aparecen cifrados y se solicita un rescate. ¿Qué amenaza puede ser?",["Ransomware","Adware","Una copia de seguridad"],0,"El ransomware bloquea o cifra información para extorsionar a la víctima."],
+["Copias de seguridad","¿Cuál es el objetivo principal de las copias de seguridad?",["Aumentar la velocidad de Internet","Recuperar información ante pérdidas o incidentes","Evitar todas las amenazas"],1,"Las copias permiten restaurar datos; deben protegerse y probarse periódicamente."],
+["Actualizaciones","¿Por qué mantener actualizado el sistema operativo?",["Para corregir vulnerabilidades y mejorar la seguridad","Para eliminar todos los archivos","Para no utilizar contraseñas"],0,"Las actualizaciones corrigen fallos y vulnerabilidades, además de incorporar mejoras."],
+["Ingeniería social","Un correo suplanta a tu banco y solicita credenciales mediante un enlace. ¿Qué ataque puede ser?",["Phishing","Copia de seguridad","Cifrado legítimo"],0,"El phishing suplanta una entidad o persona para engañar y obtener información o provocar acciones."],
+["Protección de endpoint","¿Qué puede hacer una solución antimalware o EDR?",["Detectar, prevenir o ayudar a investigar actividades maliciosas","Sustituir el sistema operativo","Crear usuarios automáticamente en todos los casos"],0,"Las soluciones endpoint ayudan a prevenir, detectar y responder ante amenazas en los dispositivos."],
+["Confidencialidad","¿Qué propiedad garantiza que la información solo sea accesible por personas autorizadas?",["Disponibilidad","Confidencialidad","Rendimiento"],1,"La confidencialidad limita el acceso a quienes están autorizados."],
+["Integridad","¿Qué significa garantizar la integridad de la información?",["Que no sea modificada de manera no autorizada","Que esté publicada en Internet","Que todos puedan editarla"],0,"La integridad protege la exactitud y completitud de la información frente a cambios no autorizados."],
+["Disponibilidad","¿Qué propiedad permite que usuarios autorizados accedan a recursos cuando los necesitan?",["Disponibilidad","Confidencialidad","Anonimato"],0,"La disponibilidad busca que sistemas y datos estén accesibles cuando se requieren."],
+["Eliminación segura","Se va a retirar un disco con información confidencial. ¿Qué debe hacerse?",["Tirarlo directamente a la basura","Aplicar borrado seguro o destrucción adecuada al soporte","Cambiarle el nombre"],1,"El soporte debe tratarse según su sensibilidad y el procedimiento de eliminación segura aplicable."],
+["Protección física","¿Qué medida protege físicamente un servidor?",["Mantenerlo en una sala restringida y controlada","Dejarlo en una zona pública","Compartir la llave con visitantes"],0,"El control físico limita el acceso y reduce riesgos de manipulación, robo o daños."],
+["Política de seguridad","¿Qué documento establece normas, responsabilidades y restricciones de uso de los equipos?",["Política de seguridad de la organización","Manual de publicidad","Inventario de mobiliario"],0,"La política establece directrices, responsabilidades y reglas para proteger los activos de información."],
+["Acceso remoto","Un empleado necesita conectarse desde fuera de la oficina. ¿Qué medida es recomendable?",["Acceder sin autenticación","Usar acceso remoto seguro, autenticación robusta y controles adecuados","Desactivar el cortafuegos"],1,"El acceso remoto debe estar protegido con canales seguros, autenticación fuerte y permisos limitados."],
+["Cuentas de usuario","Un empleado deja la empresa. ¿Qué hacer con su cuenta?",["Mantenerla activa indefinidamente","Revocar o deshabilitar el acceso siguiendo el procedimiento","Entregar su contraseña a otra persona"],1,"La baja debe activar la revocación oportuna de cuentas, sesiones, credenciales y permisos."],
+["Tratamiento de información","Antes de compartir un archivo confidencial, ¿qué comprobarías?",["Que el destinatario esté autorizado y el canal sea adecuado","Que el archivo tenga muchas páginas","Que pueda descargarse públicamente"],0,"Comprueba destinatario, autorización, clasificación de la información y canal seguro."],
+["Caso práctico final","Una empresa tiene equipos desactualizados, privilegios excesivos y no hace copias. ¿Qué actuación es mejor?",["No hacer nada mientras funcione","Evaluar riesgos, actualizar, ajustar permisos y establecer copias verificadas","Desconectar todos los equipos permanentemente"],1,"La respuesta combina reducción de vulnerabilidades, mínimo privilegio y recuperación probada."]
+];
+const rounds=[4,4,3,3,2,2,1];
+let boxes=[],personal=null,opened=[],roundIndex=0,score=0,selectedQuestion=null,roundQueue=[],roundDone=0,gameOver=false,bankAccepted=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function init(){
+ boxes=shuffle(values.map((v,i)=>({id:i+1,value:v})));personal=null;opened=[];roundIndex=0;score=0;roundQueue=[];roundDone=0;gameOver=false;bankAccepted=false;
+ $("gameStatus").textContent="Elige una caja personal para comenzar. Después, responde las preguntas para abrir las demás.";
+ $("sideStatus").textContent="La Banca hará una oferta al final de cada ronda.";
+ $("bank").textContent="—";$("nextBtn").disabled=true;$("offerBtn").disabled=true;render();
+}
+function render(){
+ const wrap=$("briefcases");wrap.innerHTML="";
+ for(let n=1;n<=20;n++){
+  const b=boxes.find(x=>x.id===n),el=document.createElement("button");
+  el.className="case"+(opened.includes(n)?" opened":"")+(personal===n?" mine":"");
+  el.innerHTML=`<b>${n}</b><small>${opened.includes(n)?"ABIERTA":personal===n?"TU CAJA":"CAJA"}</small>`;
+  el.disabled=opened.includes(n)||gameOver;
+  el.addEventListener("click",()=>chooseBox(n));wrap.appendChild(el);
+ }
+ $("round").textContent=`${roundIndex} / 7`;$("opened").textContent=`${opened.length} / 19`;$("score").textContent=score;
+ $("progressBar").style.width=(opened.length/19*100)+"%";
+}
+function show(content){$("modalContent").innerHTML=content;$("modalOverlay").classList.add("show")}
+function close(){ $("modalOverlay").classList.remove("show") }
+function chooseBox(n){
+ if(personal===null){personal=n;$("gameStatus").textContent=`La caja ${n} es tu caja personal. Ahora comienza la primera ronda.`;render();startRound();return}
+ if(!roundQueue.length||roundDone>=roundQueue.length||opened.includes(n)||n===personal)return;
+ const q=questions[(opened.length+roundDone)%questions.length];selectedQuestion=q;
+ let opts=q[2].map((a,i)=>`<button class="answer" data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
+ show(`<span class="tag">PREGUNTA ${questions.indexOf(q)+1} · ${q[0]}</span><h2 id="modalTitle">Antes de abrir la caja ${n}…</h2><div class="question">${q[1]}</div><div class="answers">${opts}</div><div id="feedback" class="feedback hidden"></div><div id="continueWrap" class="hidden" style="margin-top:14px"><button class="primary" id="continueBtn">Continuar</button></div>`);
+ [...document.querySelectorAll(".answer")].forEach(btn=>btn.addEventListener("click",()=>answer(Number(btn.dataset.i),q,n)));
+}
+function answer(i,q,n){
+ const correct=i===q[3];document.querySelectorAll(".answer").forEach((b,j)=>{b.disabled=true;if(j===q[3])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(correct)score+=15;else score=Math.max(0,score-10);
+ $("feedback").classList.remove("hidden");$("feedback").innerHTML=`<strong>${correct?"¡Correcto! +15 puntos":"No es correcto. −10 puntos"}</strong><br>${q[4]}`;
+ $("continueWrap").classList.remove("hidden");$("continueBtn").onclick=()=>{opened.push(n);roundDone++;render();close();$("gameStatus").textContent=`Caja ${n} abierta. ${correct?"¡Buen trabajo!":"Revisad la explicación y continuad."}`;if(roundDone>=roundQueue.length)finishRound();};
+}
+function startRound(){
+ if(roundIndex>=rounds.length){finishGame();return}
+ const remaining=boxes.filter(b=>!opened.includes(b.id)&&b.id!==personal).map(b=>b.id);
+ if(!remaining.length){finishGame();return}
+ roundQueue=shuffle(remaining).slice(0,Math.min(rounds[roundIndex],remaining.length));roundDone=0;
+ $("gameStatus").textContent=`Ronda ${roundIndex+1}: abre ${roundQueue.length} cajas respondiendo a las preguntas.`;
+ $("sideStatus").textContent=`Quedan ${roundQueue.length} aperturas en esta ronda. Selecciona una caja no abierta.`;
+ $("nextBtn").disabled=true;$("offerBtn").disabled=true;render();
+}
+function finishRound(){
+ $("sideStatus").textContent="Ronda completada. Puedes consultar la oferta de la Banca o pasar a la siguiente ronda.";
+ $("nextBtn").disabled=false;$("offerBtn").disabled=false;
+ const remaining=boxes.filter(b=>!opened.includes(b.id)&&b.id!==personal).map(b=>b.value);
+ const avg=remaining.length?remaining.reduce((a,b)=>a+b,0)/remaining.length:0;
+ const offer=Math.round((avg*.7)/10)*10;
+ $("bank").textContent=offer+" pts";$("gameStatus").textContent="¡Ronda completada! La Banca tiene una oferta para tu equipo.";
+}
+function banker(){
+ const rem=boxes.filter(b=>!opened.includes(b.id)&&b.id!==personal).map(b=>b.value);
+ const avg=rem.length?rem.reduce((a,b)=>a+b,0)/rem.length:0;const offer=Math.round(avg*.7/10)*10;
+ show(`<div class="offer"><span class="tag">📞 LLAMADA DE LA BANCA</span><h2 id="modalTitle">La Banca hace su oferta</h2><div class="offer-value">${offer} puntos</div><p>La oferta equivale aproximadamente al 70 % de la media de las puntuaciones que quedan en las cajas cerradas (sin contar tu caja personal).</p><p><strong>¿Aceptáis y termináis la partida o rechazáis y seguís jugando?</strong></p><button class="primary" id="accept">Aceptar la oferta</button> <button class="secondary" id="reject">Rechazar y continuar</button></div>`);
+ $("accept").onclick=()=>{score+=offer;bankAccepted=true;gameOver=true;close();render();$("gameStatus").textContent=`Oferta aceptada: ${offer} puntos añadidos al marcador.`;$("sideStatus").textContent="Partida finalizada por aceptación de la oferta."; $("nextBtn").disabled=true;$("offerBtn").disabled=true;finalSummary("Oferta aceptada",offer)};
+ $("reject").onclick=()=>{close();$("sideStatus").textContent="Oferta rechazada. ¡Seguimos jugando!";$("offerBtn").disabled=true};
+}
+function finalSummary(reason,offer=0){
+ const value=boxes.find(b=>b.id===personal).value;
+ show(`<div class="offer"><span class="tag">🏆 RESULTADO DE LA PARTIDA</span><h2 id="modalTitle">${reason}</h2><p>Valor de tu caja personal: <strong>${value} puntos</strong></p><p>Bonificación acumulada: <strong>${score} puntos</strong></p><div class="offer-value">${score} pts</div><p>Revisad las respuestas y comentad qué medidas de seguridad aplicaríais en una organización real.</p><button class="primary" id="closeFinal">Cerrar resultado</button></div>`);
+ $("closeFinal").onclick=close;
+}
+function finishGame(){
+ gameOver=true;$("nextBtn").disabled=true;$("offerBtn").disabled=true;render();
+ const value=boxes.find(b=>b.id===personal).value;score+=value;
+ $("gameStatus").textContent="¡Se han abierto todas las cajas! Se suma el valor de tu caja personal.";
+ $("sideStatus").textContent="Partida finalizada.";finalSummary("¡Fin de la partida!",value);
+}
+$("nextBtn").onclick=()=>{if(roundIndex<rounds.length){roundIndex++;startRound()}else finishGame()};
+$("offerBtn").onclick=banker;
+$("resetBtn").onclick=()=>{if(confirm("¿Seguro que quieres reiniciar la partida? Se perderán los resultados."))init()};
+$("rulesBtn").onclick=()=>show(`<h2 id="modalTitle">Cómo jugar</h2><ol><li>El equipo elige una caja personal, que permanece cerrada.</li><li>En cada ronda debe abrir las cajas indicadas respondiendo una pregunta de ciberseguridad.</li><li>Respuesta correcta: +15 puntos. Respuesta incorrecta: −10 puntos (el marcador no baja de cero).</li><li>Al terminar cada ronda, puede consultar la oferta de la Banca: aproximadamente el 70 % de la media de los valores restantes.</li><li>Si acepta, termina la partida. Si rechaza, continúa.</li><li>Si llega al final, suma el valor de su caja personal a la bonificación.</li></ol><p><strong>Rondas:</strong> 4 + 4 + 3 + 3 + 2 + 2 + 1 aperturas. La caja personal no se abre durante las rondas.</p><p><strong>Uso docente:</strong> pide al alumnado que justifique las respuestas y relacione cada concepto con una medida aplicable a una empresa.</p><button class="primary" onclick="close()">Entendido</button>`);
+$("modalOverlay").addEventListener("click",e=>{if(e.target===$("modalOverlay"))close()});
+init();
+</script>
+</body>
+</html>
